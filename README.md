@@ -12,7 +12,7 @@ Open the command palette and type `YouTube Transcript`.
 
 ## Setup
 
-1. Create a free account at [getyoutubetranscript.com/developers](https://getyoutubetranscript.com/developers). New accounts get 100 free credits.
+1. Create an account at [getyoutubetranscript.com/developers](https://getyoutubetranscript.com/developers). See [pricing](https://getyoutubetranscript.com/pricing) for plans and credits.
 2. Open Settings, then YouTube Transcript, and paste your API key.
 
 ## Settings
@@ -24,7 +24,7 @@ Open the command palette and type `YouTube Transcript`.
 
 ## Pricing
 
-1 credit per successful transcript. Failed requests are free. After the 100 free credits, plans start at $5 per month. See [pricing](https://getyoutubetranscript.com/pricing).
+1 credit per successful transcript. Failed requests cost nothing. For plans and credits, see [pricing](https://getyoutubetranscript.com/pricing).
 
 ## Network use and privacy
 
