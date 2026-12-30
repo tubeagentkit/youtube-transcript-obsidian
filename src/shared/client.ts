@@ -92,7 +92,7 @@ export function createClient(apiKey: string, http: HttpGet, userAgent: string, a
   const key = apiKey.trim();
 
   async function get<T>(path: string, params: Record<string, string> = {}): Promise<T> {
-    if (!key) throw new TranscriptApiError(`No API key set. Get one free at ${SIGN_UP_URL}`, "MISSING_API_KEY", 401);
+    if (!key) throw new TranscriptApiError(`No API key set. Create one at ${SIGN_UP_URL}`, "MISSING_API_KEY", 401);
     const query = new URLSearchParams(params).toString();
     const url = `${apiBase}${path}${query ? `?${query}` : ""}`;
 

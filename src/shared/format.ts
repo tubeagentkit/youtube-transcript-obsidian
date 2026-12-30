@@ -50,12 +50,28 @@ export function formatTranscript(data: TranscriptData, format: OutputFormat = "m
   ].join("\n");
 }
 
+// Linux and Android allow 255 bytes per file name; a Hindi or Japanese character takes 3. Leaves room for " 2.md".
+const MAX_NAME_BYTES = 240;
+
 /** Keeps a video title usable as a file name on every OS. */
 export function safeFileName(title: string, fallback: string): string {
   const cleaned = title
     .replace(/[\\/:*?"<>|#^[\]]/g, " ")
     .replace(/\s+/g, " ")
-    .trim()
+    .replace(/^[\s.]+/, "")
     .slice(0, 100);
-  return cleaned || fallback;
+  return cutToBytes(cleaned, MAX_NAME_BYTES).trim() || fallback;
+}
+
+/** Cuts between characters, never inside one. */
+function cutToBytes(text: string, maxBytes: number): string {
+  const encoder = new TextEncoder();
+  let bytes = 0;
+  let cut = "";
+  for (const character of text) {
+    bytes += encoder.encode(character).length;
+    if (bytes > maxBytes) break;
+    cut += character;
+  }
+  return cut;
 }

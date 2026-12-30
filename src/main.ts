@@ -37,7 +37,7 @@ const DEFAULT_SETTINGS: YouTubeTranscriptSettings = {
   folder: "YouTube transcripts",
 };
 
-const USER_AGENT = "GetYouTubeTranscript-Obsidian/0.1.1";
+const USER_AGENT = "GetYouTubeTranscript-Obsidian/0.1.2";
 
 /** requestUrl is used instead of fetch: it ignores CORS and also works on mobile. */
 const obsidianHttp: HttpGet = async (url, headers) => {
@@ -129,7 +129,7 @@ export default class YouTubeTranscriptPlugin extends Plugin {
   /** Returns a client, or tells the user how to get a key and returns undefined. */
   private getClient(): TranscriptClient | undefined {
     if (!this.settings.apiKey.trim()) {
-      new Notice(`Add your API key in the plugin settings first. Get a free one at ${SIGN_UP_URL}`, 10000);
+      new Notice(`Add your API key in the plugin settings first. Create one at ${SIGN_UP_URL}`, 10000);
       return undefined;
     }
     return createClient(this.settings.apiKey, obsidianHttp, USER_AGENT);
