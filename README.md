@@ -18,7 +18,7 @@ Open the command palette and type `YouTube Transcript`.
 ## Settings
 
 - **API key:** saved in this vault's plugin data (`.obsidian/plugins/getyoutubetranscript/data.json`). Do not sync or share that file publicly.
-- **Caption language:** a code such as `en`, `es` or `ja`. Empty uses the video's default.
+- **Caption language:** a code such as `en`, `es` or `ja`. Empty asks for English first, then another language the video has.
 - **Timestamps:** adds a clickable timestamp to every line.
 - **Folder for new notes:** defaults to `YouTube transcripts`. Empty saves to the vault root.
 

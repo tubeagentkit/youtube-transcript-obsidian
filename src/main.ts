@@ -240,7 +240,7 @@ class YouTubeTranscriptSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName("Caption language")
-      .setDesc("A language code such as en, es or ja. Leave empty to use the video's default.")
+      .setDesc("A language code such as en, es or ja. Leave empty for English first, then another language the video has.")
       .addText((text) =>
         text
           .setPlaceholder("en")
